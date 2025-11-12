@@ -25,7 +25,7 @@ Zain Real Estate is a web application for property listings, management, and rea
 ## 🚀 Getting Started
 
 ### Prerequisites
-- .NET 6.0 or later
+- .NET 8.0 or later
 - Visual Studio 2022
 - SQL Server
 
