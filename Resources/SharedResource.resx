@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Home" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Privacy" xml:space="preserve">
+    <value>Privacy</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="English" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="Arabic" xml:space="preserve">
+    <value>Arabic</value>
+  </data>
+  <data name="Welcome" xml:space="preserve">
+    <value>Welcome</value>
+  </data>
+  <data name="FindYourDreamProperty" xml:space="preserve">
+    <value>Find Your Dream Property Today</value>
+  </data>
+  <data name="ExploreProperties" xml:space="preserve">
+    <value>Explore Properties</value>
+  </data>
+  <data name="ContactUs" xml:space="preserve">
+    <value>Contact Us</value>
+  </data>
+  <data name="FeaturedProperties" xml:space="preserve">
+    <value>Featured Properties</value>
+  </data>
+  <data name="DiscoverProperties" xml:space="preserve">
+    <value>Discover our handpicked selection of premium properties</value>
+  </data>
+  <data name="ForSale" xml:space="preserve">
+    <value>For Sale</value>
+  </data>
+  <data name="ForRent" xml:space="preserve">
+    <value>For Rent</value>
+  </data>
+  <data name="Beds" xml:space="preserve">
+    <value>Beds</value>
+  </data>
+  <data name="Baths" xml:space="preserve">
+    <value>Baths</value>
+  </data>
+  <data name="ViewDetails" xml:space="preserve">
+    <value>View Details</value>
+  </data>
+  <data name="ViewAllProperties" xml:space="preserve">
+    <value>View All Properties</value>
+  </data>
+  <data name="TrustedDevelopers" xml:space="preserve">
+    <value>Trusted Developers</value>
+  </data>
+  <data name="PartnerDevelopers" xml:space="preserve">
+    <value>Partner with the best developers in the industry</value>
+  </data>
+  <data name="LearnMore" xml:space="preserve">
+    <value>Learn More</value>
+  </data>
+  <data name="Properties" xml:space="preserve">
+    <value>Properties</value>
+  </data>
+  <data name="Developers" xml:space="preserve">
+    <value>Developers</value>
+  </data>
+  <data name="HappyClients" xml:space="preserve">
+    <value>Happy Clients</value>
+  </data>
+  <data name="YearsExperience" xml:space="preserve">
+    <value>Years Experience</value>
+  </data>
+  <data name="LatestNews" xml:space="preserve">
+    <value>Latest News</value>
+  </data>
+  <data name="StayUpdated" xml:space="preserve">
+    <value>Stay updated with the latest real estate news and tips</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>Read More</value>
+  </data>
+  <data name="GetInTouch" xml:space="preserve">
+    <value>Get In Touch</value>
+  </data>
+  <data name="HaveQuestions" xml:space="preserve">
+    <value>Have questions? We're here to help. Contact us today and let's discuss your real estate needs.</value>
+  </data>
+  <data name="SendMessage" xml:space="preserve">
+    <value>Send us a Message</value>
+  </data>
+  <data name="YourName" xml:space="preserve">
+    <value>Your Name</value>
+  </data>
+  <data name="YourEmail" xml:space="preserve">
+    <value>Your Email</value>
+  </data>
+  <data name="YourMessage" xml:space="preserve">
+    <value>Your Message</value>
+  </data>
+  <data name="Blog" xml:space="preserve">
+    <value>Blog</value>
+  </data>
+  <data name="Contact" xml:space="preserve">
+    <value>Contact</value>
+  </data>
+  <data name="LuxuryVilla" xml:space="preserve">
+    <value>Luxury Villa</value>
+  </data>
+  <data name="ModernApartment" xml:space="preserve">
+    <value>Modern Apartment</value>
+  </data>
+  <data name="PenthouseSuite" xml:space="preserve">
+    <value>Penthouse Suite</value>
+  </data>
+  <data name="DeveloperName" xml:space="preserve">
+    <value>Developer Name</value>
+  </data>
+  <data name="PremiumDeveloper" xml:space="preserve">
+    <value>Premium real estate developer with over 20 years of experience</value>
+  </data>
+  <data name="LeadingDeveloper" xml:space="preserve">
+    <value>Leading developer specializing in luxury residential projects</value>
+  </data>
+  <data name="InnovativeDeveloper" xml:space="preserve">
+    <value>Innovative developer creating sustainable communities</value>
+  </data>
+  <data name="SaudiArabia" xml:space="preserve">
+    <value>Saudi Arabia</value>
+  </data>
+  <data name="Riyadh" xml:space="preserve">
+    <value>Riyadh</value>
+  </data>
+  <data name="Jeddah" xml:space="preserve">
+    <value>Jeddah</value>
+  </data>
+  <data name="Dammam" xml:space="preserve">
+    <value>Dammam</value>
+  </data>
+</root>
+

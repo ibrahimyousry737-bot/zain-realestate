@@ -1,0 +1,98 @@
+@model Zain_Elhilaly.DTOs.ContactCreateDto
+@{
+    ViewData["Title"] = "Contact Us";
+}
+
+<section class="hero-section" style="height: 50vh; min-height: 400px;">
+    <div class="container">
+        <div class="hero-content">
+            <h1 class="hero-title">Contact Us</h1>
+            <p class="hero-subtitle">We're here to help you find your dream property</p>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                @TempData["SuccessMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+        
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body p-4">
+                        <h3 class="mb-4">Get In Touch</h3>
+                        <div class="mb-4">
+                            <h5><i class="bi bi-geo-alt text-primary me-2"></i>Address</h5>
+                            <p>Your Address Here<br />City, Country</p>
+                        </div>
+                        <div class="mb-4">
+                            <h5><i class="bi bi-telephone text-primary me-2"></i>Phone</h5>
+                            <p>+966 XX XXX XXXX</p>
+                        </div>
+                        <div class="mb-4">
+                            <h5><i class="bi bi-envelope text-primary me-2"></i>Email</h5>
+                            <p>info@zainelhilaly.com</p>
+                        </div>
+                        <div class="mb-4">
+                            <h5><i class="bi bi-clock text-primary me-2"></i>Business Hours</h5>
+                            <p>Sunday - Thursday: 9:00 AM - 6:00 PM<br />Friday - Saturday: Closed</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="contact-form">
+                    <h3 class="mb-4">Send us a Message</h3>
+                    <form asp-action="Index" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                        
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label">Name *</label>
+                            <input asp-for="Name" class="form-control" placeholder="Your Name" />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label">Email *</label>
+                            <input asp-for="Email" class="form-control" type="email" placeholder="your.email@example.com" />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label asp-for="Phone" class="form-label">Phone</label>
+                            <input asp-for="Phone" class="form-control" placeholder="+966 XX XXX XXXX" />
+                            <span asp-validation-for="Phone" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label asp-for="Subject" class="form-label">Subject</label>
+                            <input asp-for="Subject" class="form-control" placeholder="General Inquiry" />
+                            <span asp-validation-for="Subject" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label asp-for="Message" class="form-label">Message *</label>
+                            <textarea asp-for="Message" class="form-control" rows="5" placeholder="Your message here..."></textarea>
+                            <span asp-validation-for="Message" class="text-danger"></span>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary w-100">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+
+

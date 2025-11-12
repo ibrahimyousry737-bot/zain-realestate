@@ -1,0 +1,276 @@
+﻿@{
+    ViewData["Title"] = "Home";
+    var currentCulture = System.Globalization.CultureInfo.CurrentCulture.Name;
+}
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="hero-content">
+            <h1 class="hero-title">@SharedLocalizer["Welcome"] @(currentCulture == "ar" ? "إلى" : "to") Zain Elhilaly</h1>
+            <p class="hero-subtitle">@SharedLocalizer["FindYourDreamProperty"]</p>
+            <div class="mt-4">
+                <a href="#properties" class="btn btn-primary btn-lg me-3">@SharedLocalizer["ExploreProperties"]</a>
+                <a href="#contact" class="btn btn-outline-light btn-lg">@SharedLocalizer["ContactUs"]</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Properties Section -->
+<section id="properties" class="section bg-light">
+    <div class="container">
+        <h2 class="section-title">@SharedLocalizer["FeaturedProperties"]</h2>
+        <p class="section-subtitle">@SharedLocalizer["DiscoverProperties"]</p>
+        
+        <div class="row g-4" id="propertiesContainer">
+            <div class="col-md-4">
+                <div class="property-card">
+                    <div class="property-card-img">
+                        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800" alt="Property" loading="lazy" />
+                        <span class="property-badge">@SharedLocalizer["ForSale"]</span>
+                    </div>
+                    <div class="card-body p-4">
+                        <h5 class="card-title">@SharedLocalizer["LuxuryVilla"]</h5>
+                        <p class="property-location"><i class="bi bi-geo-alt"></i> @SharedLocalizer["Riyadh"], @SharedLocalizer["SaudiArabia"]</p>
+                        <div class="property-price">$500,000</div>
+                        <div class="property-features">
+                            <div class="property-feature">
+                                <i class="bi bi-door-open"></i>
+                                <span>4 @SharedLocalizer["Beds"]</span>
+                            </div>
+                            <div class="property-feature">
+                                <i class="bi bi-droplet"></i>
+                                <span>3 @SharedLocalizer["Baths"]</span>
+                            </div>
+                            <div class="property-feature">
+                                <i class="bi bi-rulers"></i>
+                                <span>250 m²</span>
+                            </div>
+                        </div>
+                        <a href="/Properties" class="btn btn-primary w-100 mt-3">@SharedLocalizer["ViewDetails"]</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="property-card">
+                    <div class="property-card-img">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800" alt="Property" loading="lazy" />
+                        <span class="property-badge">@SharedLocalizer["ForRent"]</span>
+                    </div>
+                    <div class="card-body p-4">
+                        <h5 class="card-title">@SharedLocalizer["ModernApartment"]</h5>
+                        <p class="property-location"><i class="bi bi-geo-alt"></i> @SharedLocalizer["Jeddah"], @SharedLocalizer["SaudiArabia"]</p>
+                        <div class="property-price">$2,500/mo</div>
+                        <div class="property-features">
+                            <div class="property-feature">
+                                <i class="bi bi-door-open"></i>
+                                <span>2 @SharedLocalizer["Beds"]</span>
+                            </div>
+                            <div class="property-feature">
+                                <i class="bi bi-droplet"></i>
+                                <span>2 @SharedLocalizer["Baths"]</span>
+                            </div>
+                            <div class="property-feature">
+                                <i class="bi bi-rulers"></i>
+                                <span>120 m²</span>
+                            </div>
+                        </div>
+                        <a href="/Properties" class="btn btn-primary w-100 mt-3">@SharedLocalizer["ViewDetails"]</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="property-card">
+                    <div class="property-card-img">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800" alt="Property" loading="lazy" />
+                        <span class="property-badge">@SharedLocalizer["ForSale"]</span>
+                    </div>
+                    <div class="card-body p-4">
+                        <h5 class="card-title">@SharedLocalizer["PenthouseSuite"]</h5>
+                        <p class="property-location"><i class="bi bi-geo-alt"></i> @SharedLocalizer["Dammam"], @SharedLocalizer["SaudiArabia"]</p>
+                        <div class="property-price">$750,000</div>
+                        <div class="property-features">
+                            <div class="property-feature">
+                                <i class="bi bi-door-open"></i>
+                                <span>5 @SharedLocalizer["Beds"]</span>
+                            </div>
+                            <div class="property-feature">
+                                <i class="bi bi-droplet"></i>
+                                <span>4 @SharedLocalizer["Baths"]</span>
+                            </div>
+                            <div class="property-feature">
+                                <i class="bi bi-rulers"></i>
+                                <span>350 m²</span>
+                            </div>
+                        </div>
+                        <a href="/Properties" class="btn btn-primary w-100 mt-3">@SharedLocalizer["ViewDetails"]</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-5">
+            <a href="/Properties" class="btn btn-outline-primary btn-lg">@SharedLocalizer["ViewAllProperties"]</a>
+        </div>
+    </div>
+</section>
+
+<!-- Developers Section -->
+<section class="section">
+    <div class="container">
+        <h2 class="section-title">@SharedLocalizer["TrustedDevelopers"]</h2>
+        <p class="section-subtitle">@SharedLocalizer["PartnerDevelopers"]</p>
+        
+        <div class="row g-4" id="developersContainer">
+            <div class="col-md-4">
+                <div class="developer-card">
+                    <img src="https://via.placeholder.com/120" alt="Developer" class="developer-logo" />
+                    <h5>@SharedLocalizer["DeveloperName"]</h5>
+                    <p>@SharedLocalizer["PremiumDeveloper"]</p>
+                    <a href="/Developers" class="btn btn-outline-primary">@SharedLocalizer["LearnMore"]</a>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="developer-card">
+                    <img src="https://via.placeholder.com/120" alt="Developer" class="developer-logo" />
+                    <h5>@SharedLocalizer["DeveloperName"]</h5>
+                    <p>@SharedLocalizer["LeadingDeveloper"]</p>
+                    <a href="/Developers" class="btn btn-outline-primary">@SharedLocalizer["LearnMore"]</a>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="developer-card">
+                    <img src="https://via.placeholder.com/120" alt="Developer" class="developer-logo" />
+                    <h5>@SharedLocalizer["DeveloperName"]</h5>
+                    <p>@SharedLocalizer["InnovativeDeveloper"]</p>
+                    <a href="/Developers" class="btn btn-outline-primary">@SharedLocalizer["LearnMore"]</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="section stats-section text-white">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-3 mb-4">
+                <h2 class="display-4 fw-bold" data-target="500">0</h2>
+                <p class="fs-5">@SharedLocalizer["Properties"]</p>
+            </div>
+            <div class="col-md-3 mb-4">
+                <h2 class="display-4 fw-bold" data-target="50">0</h2>
+                <p class="fs-5">@SharedLocalizer["Developers"]</p>
+            </div>
+            <div class="col-md-3 mb-4">
+                <h2 class="display-4 fw-bold" data-target="1000">0</h2>
+                <p class="fs-5">@SharedLocalizer["HappyClients"]</p>
+            </div>
+            <div class="col-md-3 mb-4">
+                <h2 class="display-4 fw-bold" data-target="15">0</h2>
+                <p class="fs-5">@SharedLocalizer["YearsExperience"]</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Blog Section -->
+<section class="section bg-light">
+    <div class="container">
+        <h2 class="section-title">@SharedLocalizer["LatestNews"]</h2>
+        <p class="section-subtitle">@SharedLocalizer["StayUpdated"]</p>
+        
+        <div class="row g-4" id="blogContainer">
+            <div class="col-md-4">
+                <div class="blog-card">
+                    <div class="blog-card-img">
+                        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800" alt="Blog" loading="lazy" />
+                    </div>
+                    <div class="card-body p-4">
+                        <span class="blog-date"><i class="bi bi-calendar"></i> January 15, 2025</span>
+                        <h5 class="card-title mt-2">Real Estate Market Trends 2025</h5>
+                        <p class="card-text">Discover the latest trends shaping the real estate market this year.</p>
+                        <a href="/BlogPosts" class="btn btn-outline-primary">@SharedLocalizer["ReadMore"]</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="blog-card">
+                    <div class="blog-card-img">
+                        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800" alt="Blog" loading="lazy" />
+                    </div>
+                    <div class="card-body p-4">
+                        <span class="blog-date"><i class="bi bi-calendar"></i> January 10, 2025</span>
+                        <h5 class="card-title mt-2">Investment Tips for First-Time Buyers</h5>
+                        <p class="card-text">Essential tips to help first-time buyers make smart investment decisions.</p>
+                        <a href="/BlogPosts" class="btn btn-outline-primary">@SharedLocalizer["ReadMore"]</a>
+                    </div>
+                </div>
+</div>
+            
+            <div class="col-md-4">
+                <div class="blog-card">
+                    <div class="blog-card-img">
+                        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800" alt="Blog" loading="lazy" />
+                    </div>
+                    <div class="card-body p-4">
+                        <span class="blog-date"><i class="bi bi-calendar"></i> January 5, 2025</span>
+                        <h5 class="card-title mt-2">Luxury Living: What to Look For</h5>
+                        <p class="card-text">A guide to finding the perfect luxury property that meets your needs.</p>
+                        <a href="/BlogPosts" class="btn btn-outline-primary">@SharedLocalizer["ReadMore"]</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact CTA Section -->
+<section id="contact" class="section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h2 class="section-title text-start">@SharedLocalizer["GetInTouch"]</h2>
+                <p class="lead">@SharedLocalizer["HaveQuestions"]</p>
+                <div class="mt-4">
+                    <p><i class="bi bi-telephone me-2"></i> +966 XX XXX XXXX</p>
+                    <p><i class="bi bi-envelope me-2"></i> info@zainelhilaly.com</p>
+                    <p><i class="bi bi-geo-alt me-2"></i> Your Address Here</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="contact-form">
+                    <h4 class="mb-4">@SharedLocalizer["SendMessage"]</h4>
+                    <form>
+                        <div class="mb-3">
+                            <input type="text" class="form-control" placeholder="@SharedLocalizer["YourName"]" required />
+                        </div>
+                        <div class="mb-3">
+                            <input type="email" class="form-control" placeholder="@SharedLocalizer["YourEmail"]" required />
+                        </div>
+                        <div class="mb-3">
+                            <textarea class="form-control" rows="4" placeholder="@SharedLocalizer["YourMessage"]" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">@SharedLocalizer["SendMessage"]</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        // Load properties, developers, and blog posts from API
+        document.addEventListener('DOMContentLoaded', function() {
+            // This will be implemented when we connect to the API
+            console.log('Home page loaded');
+        });
+    </script>
+}

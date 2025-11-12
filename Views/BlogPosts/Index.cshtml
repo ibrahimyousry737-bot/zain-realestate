@@ -1,0 +1,53 @@
+@model List<Zain_Elhilaly.DTOs.BlogPostResponseDto>
+@{
+    ViewData["Title"] = "Blog";
+}
+
+<section class="hero-section" style="height: 50vh; min-height: 400px;">
+    <div class="container">
+        <div class="hero-content">
+            <h1 class="hero-title">Our Blog</h1>
+            <p class="hero-subtitle">Latest news and insights</p>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="row g-4">
+            @if (Model != null && Model.Any())
+            {
+                @foreach (var post in Model)
+                {
+                    <div class="col-md-4">
+                        <div class="blog-card">
+                            <div class="blog-card-img">
+                                <img src="@(string.IsNullOrEmpty(post.ImageUrl) ? "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800" : post.ImageUrl)" 
+                                     alt="@post.Title" loading="lazy" />
+                            </div>
+                            <div class="card-body p-4">
+                                <span class="blog-date">
+                                    <i class="bi bi-calendar"></i> @post.PublishDate.ToString("MMMM dd, yyyy")
+                                </span>
+                                <h5 class="card-title mt-2">@post.Title</h5>
+                                <p class="card-text">@post.Excerpt</p>
+                                <div class="mb-2">
+                                    <span class="badge bg-primary">@post.Category</span>
+                                </div>
+                                <a href="/BlogPosts/Details/@post.Id" class="btn btn-outline-primary">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="col-12 text-center py-5">
+                    <h4>No blog posts found</h4>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+

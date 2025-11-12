@@ -1,0 +1,64 @@
+@model Zain_Elhilaly.DTOs.BlogPostResponseDto
+@{
+    ViewData["Title"] = Model?.Title ?? "Blog Post";
+}
+
+<section class="section">
+    <div class="container">
+        @if (Model != null)
+        {
+            <div class="row">
+                <div class="col-md-8 mx-auto">
+                    <article class="card shadow-sm">
+                        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                        {
+                            <div class="blog-card-img" style="height: 400px;">
+                                <img src="@Model.ImageUrl" alt="@Model.Title" class="w-100 h-100" style="object-fit: cover;" />
+                            </div>
+                        }
+                        <div class="card-body p-5">
+                            <div class="mb-3">
+                                <span class="badge bg-primary me-2">@Model.Category</span>
+                                <span class="text-muted">
+                                    <i class="bi bi-calendar"></i> @Model.PublishDate.ToString("MMMM dd, yyyy")
+                                </span>
+                            </div>
+                            <h1 class="mb-3">@Model.Title</h1>
+                            <div class="mb-4">
+                                <small class="text-muted">
+                                    <i class="bi bi-person"></i> By @Model.Author
+                                </small>
+                            </div>
+                            <div class="content">
+                                @Html.Raw(Model.Content.Replace("\n", "<br />"))
+                            </div>
+                            @if (!string.IsNullOrEmpty(Model.Tags))
+                            {
+                                <div class="mt-4 pt-4 border-top">
+                                    <strong>Tags:</strong>
+                                    @foreach (var tag in Model.Tags.Split(','))
+                                    {
+                                        <span class="badge bg-secondary me-1">@tag.Trim()</span>
+                                    }
+                                </div>
+                            }
+                        </div>
+                    </article>
+                    
+                    <div class="text-center mt-4">
+                        <a href="/BlogPosts" class="btn btn-outline-primary">Back to Blog</a>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5">
+                <h4>Blog post not found</h4>
+                <a href="/BlogPosts" class="btn btn-primary mt-3">Back to Blog</a>
+            </div>
+        }
+    </div>
+</section>
+
+

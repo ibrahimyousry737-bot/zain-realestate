@@ -1,0 +1,101 @@
+@model Zain_Elhilaly.DTOs.PropertyResponseDto
+@{
+    ViewData["Title"] = Model?.Name ?? "Property Details";
+}
+
+<section class="section">
+    <div class="container">
+        @if (Model != null)
+        {
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="property-card mb-4">
+                        <div class="property-card-img" style="height: 500px;">
+                            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200" alt="@Model.Name" class="w-100 h-100" style="object-fit: cover;" />
+                        </div>
+                    </div>
+                    
+                    <div class="card shadow-sm mb-4">
+                        <div class="card-body p-4">
+                            <h2 class="mb-3">@Model.Name</h2>
+                            <p class="property-location mb-4">
+                                <i class="bi bi-geo-alt"></i> @Model.Location
+                            </p>
+                            <div class="property-price mb-4">$@Model.Price.ToString("N0")</div>
+                            
+                            <h4 class="mb-3">Description</h4>
+                            <p>@Model.Description</p>
+                            
+                            <h4 class="mb-3 mt-4">Property Details</h4>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <strong>Type:</strong> @Model.Type
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <strong>Status:</strong> @Model.Status
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <strong>Bedrooms:</strong> @Model.Bedrooms
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <strong>Bathrooms:</strong> @Model.Bathrooms
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <strong>Area:</strong> @Model.Area m²
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <strong>Developer:</strong> @Model.DeveloperName
+                                </div>
+                                @if (Model.CompletionDate.HasValue)
+                                {
+                                    <div class="col-md-6 mb-3">
+                                        <strong>Completion Date:</strong> @Model.CompletionDate.Value.ToString("MMMM yyyy")
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="card shadow-sm sticky-top" style="top: 100px;">
+                        <div class="card-body p-4">
+                            <h4 class="mb-4">Contact Us</h4>
+                            <form>
+                                <div class="mb-3">
+                                    <input type="text" class="form-control" placeholder="Your Name" required />
+                                </div>
+                                <div class="mb-3">
+                                    <input type="email" class="form-control" placeholder="Your Email" required />
+                                </div>
+                                <div class="mb-3">
+                                    <input type="tel" class="form-control" placeholder="Your Phone" required />
+                                </div>
+                                <div class="mb-3">
+                                    <textarea class="form-control" rows="4" placeholder="Your Message" required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">Send Inquiry</button>
+                            </form>
+                            
+                            <hr class="my-4" />
+                            
+                            <div class="text-center">
+                                <p><i class="bi bi-telephone me-2"></i> +966 XX XXX XXXX</p>
+                                <p><i class="bi bi-envelope me-2"></i> info@zainelhilaly.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5">
+                <h4>Property not found</h4>
+                <a href="/Properties" class="btn btn-primary mt-3">Back to Properties</a>
+            </div>
+        }
+    </div>
+</section>
+
+

@@ -1,0 +1,130 @@
+@model List<Zain_Elhilaly.DTOs.PropertyResponseDto>
+@{
+    ViewData["Title"] = "Properties";
+}
+
+<section class="hero-section" style="height: 50vh; min-height: 400px;">
+    <div class="container">
+        <div class="hero-content">
+            <h1 class="hero-title">Our Properties</h1>
+            <p class="hero-subtitle">Find your perfect property</p>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <!-- Search and Filter Section -->
+        <div class="row mb-4">
+            <div class="col-md-12">
+                <div class="card shadow-sm">
+                    <div class="card-body p-4">
+                        <form method="get" action="/api/Properties/search" id="searchForm">
+                            <div class="row g-3">
+                                <div class="col-md-3">
+                                    <input type="text" class="form-control" name="searchTerm" placeholder="Search properties..." />
+                                </div>
+                                <div class="col-md-2">
+                                    <select class="form-select" name="type">
+                                        <option value="">All Types</option>
+                                        <option value="Apartment">Apartment</option>
+                                        <option value="Villa">Villa</option>
+                                        <option value="Office">Office</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-2">
+                                    <select class="form-select" name="status">
+                                        <option value="">All Status</option>
+                                        <option value="Ready">Ready</option>
+                                        <option value="Under Construction">Under Construction</option>
+                                        <option value="OffPlan">Off Plan</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-2">
+                                    <input type="number" class="form-control" name="minPrice" placeholder="Min Price" />
+                                </div>
+                                <div class="col-md-2">
+                                    <input type="number" class="form-control" name="maxPrice" placeholder="Max Price" />
+                                </div>
+                                <div class="col-md-1">
+                                    <button type="submit" class="btn btn-primary w-100">
+                                        <i class="bi bi-search"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Properties Grid -->
+        <div class="row g-4" id="propertiesGrid">
+            @if (Model != null && Model.Any())
+            {
+                @foreach (var property in Model)
+                {
+                    <div class="col-md-4">
+                        <div class="property-card">
+                            <div class="property-card-img">
+                                <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800" alt="@property.Name" loading="lazy" />
+                                <span class="property-badge">@property.Status</span>
+                            </div>
+                            <div class="card-body p-4">
+                                <h5 class="card-title">@property.Name</h5>
+                                <p class="property-location">
+                                    <i class="bi bi-geo-alt"></i> @property.Location
+                                </p>
+                                <div class="property-price">$@property.Price.ToString("N0")</div>
+                                <div class="property-features">
+                                    <div class="property-feature">
+                                        <i class="bi bi-door-open"></i>
+                                        <span>@property.Bedrooms Beds</span>
+                                    </div>
+                                    <div class="property-feature">
+                                        <i class="bi bi-droplet"></i>
+                                        <span>@property.Bathrooms Baths</span>
+                                    </div>
+                                    <div class="property-feature">
+                                        <i class="bi bi-rulers"></i>
+                                        <span>@property.Area m²</span>
+                                    </div>
+                                </div>
+                                <a href="/Properties/Details/@property.Id" class="btn btn-primary w-100 mt-3">View Details</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="col-12 text-center py-5">
+                    <h4>No properties found</h4>
+                    <p>Try adjusting your search criteria.</p>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        // Handle search form submission
+        document.getElementById('searchForm')?.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const params = new URLSearchParams(formData);
+            
+            try {
+                const response = await fetch(`/api/Properties/search?${params}`);
+                const data = await response.json();
+                // Update properties grid with results
+                console.log(data);
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        });
+    </script>
+}
+
+

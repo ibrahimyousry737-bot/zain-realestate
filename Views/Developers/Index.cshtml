@@ -1,0 +1,66 @@
+@model List<Zain_Elhilaly.DTOs.DeveloperResponseDto>
+@{
+    ViewData["Title"] = "Developers";
+}
+
+<section class="hero-section" style="height: 50vh; min-height: 400px;">
+    <div class="container">
+        <div class="hero-content">
+            <h1 class="hero-title">Our Developers</h1>
+            <p class="hero-subtitle">Partner with the best in the industry</p>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="row g-4">
+            @if (Model != null && Model.Any())
+            {
+                @foreach (var developer in Model)
+                {
+                    <div class="col-md-4">
+                        <div class="developer-card">
+                            <img src="@(string.IsNullOrEmpty(developer.LogoUrl) ? "https://via.placeholder.com/120" : developer.LogoUrl)" 
+                                 alt="@developer.Name" class="developer-logo" />
+                            <h5>@developer.Name</h5>
+                            <p>@developer.Description</p>
+                            <div class="mb-3">
+                                <small class="text-muted">
+                                    <i class="bi bi-building"></i> @developer.PropertiesCount Properties
+                                </small>
+                            </div>
+                            @if (!string.IsNullOrEmpty(developer.Website))
+                            {
+                                <p class="mb-2">
+                                    <i class="bi bi-globe"></i> 
+                                    <a href="@developer.Website" target="_blank">Website</a>
+                                </p>
+                            }
+                            @if (!string.IsNullOrEmpty(developer.Email))
+                            {
+                                <p class="mb-2">
+                                    <i class="bi bi-envelope"></i> @developer.Email
+                                </p>
+                            }
+                            @if (!string.IsNullOrEmpty(developer.Phone))
+                            {
+                                <p class="mb-3">
+                                    <i class="bi bi-telephone"></i> @developer.Phone
+                                </p>
+                            }
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="col-12 text-center py-5">
+                    <h4>No developers found</h4>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+

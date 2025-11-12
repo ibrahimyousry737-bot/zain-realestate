@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Home" xml:space="preserve">
+    <value>الرئيسية</value>
+  </data>
+  <data name="Privacy" xml:space="preserve">
+    <value>الخصوصية</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>اللغة</value>
+  </data>
+  <data name="English" xml:space="preserve">
+    <value>الإنجليزية</value>
+  </data>
+  <data name="Arabic" xml:space="preserve">
+    <value>العربية</value>
+  </data>
+  <data name="Welcome" xml:space="preserve">
+    <value>مرحباً</value>
+  </data>
+  <data name="FindYourDreamProperty" xml:space="preserve">
+    <value>ابحث عن عقار أحلامك اليوم</value>
+  </data>
+  <data name="ExploreProperties" xml:space="preserve">
+    <value>استكشف العقارات</value>
+  </data>
+  <data name="ContactUs" xml:space="preserve">
+    <value>اتصل بنا</value>
+  </data>
+  <data name="FeaturedProperties" xml:space="preserve">
+    <value>العقارات المميزة</value>
+  </data>
+  <data name="DiscoverProperties" xml:space="preserve">
+    <value>اكتشف مجموعتنا المختارة بعناية من العقارات المميزة</value>
+  </data>
+  <data name="ForSale" xml:space="preserve">
+    <value>للبيع</value>
+  </data>
+  <data name="ForRent" xml:space="preserve">
+    <value>للإيجار</value>
+  </data>
+  <data name="Beds" xml:space="preserve">
+    <value>غرف</value>
+  </data>
+  <data name="Baths" xml:space="preserve">
+    <value>حمامات</value>
+  </data>
+  <data name="ViewDetails" xml:space="preserve">
+    <value>عرض التفاصيل</value>
+  </data>
+  <data name="ViewAllProperties" xml:space="preserve">
+    <value>عرض جميع العقارات</value>
+  </data>
+  <data name="TrustedDevelopers" xml:space="preserve">
+    <value>المطورون الموثوقون</value>
+  </data>
+  <data name="PartnerDevelopers" xml:space="preserve">
+    <value>شركاء مع أفضل المطورين في الصناعة</value>
+  </data>
+  <data name="LearnMore" xml:space="preserve">
+    <value>اعرف المزيد</value>
+  </data>
+  <data name="Properties" xml:space="preserve">
+    <value>العقارات</value>
+  </data>
+  <data name="Developers" xml:space="preserve">
+    <value>المطورون</value>
+  </data>
+  <data name="HappyClients" xml:space="preserve">
+    <value>عميل سعيد</value>
+  </data>
+  <data name="YearsExperience" xml:space="preserve">
+    <value>سنة خبرة</value>
+  </data>
+  <data name="LatestNews" xml:space="preserve">
+    <value>آخر الأخبار</value>
+  </data>
+  <data name="StayUpdated" xml:space="preserve">
+    <value>ابق على اطلاع بآخر أخبار ونصائح العقارات</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>اقرأ المزيد</value>
+  </data>
+  <data name="GetInTouch" xml:space="preserve">
+    <value>تواصل معنا</value>
+  </data>
+  <data name="HaveQuestions" xml:space="preserve">
+    <value>لديك أسئلة؟ نحن هنا للمساعدة. اتصل بنا اليوم ودعنا نناقش احتياجاتك العقارية.</value>
+  </data>
+  <data name="SendMessage" xml:space="preserve">
+    <value>أرسل لنا رسالة</value>
+  </data>
+  <data name="YourName" xml:space="preserve">
+    <value>اسمك</value>
+  </data>
+  <data name="YourEmail" xml:space="preserve">
+    <value>بريدك الإلكتروني</value>
+  </data>
+  <data name="YourMessage" xml:space="preserve">
+    <value>رسالتك</value>
+  </data>
+  <data name="Blog" xml:space="preserve">
+    <value>المدونة</value>
+  </data>
+  <data name="Contact" xml:space="preserve">
+    <value>اتصل بنا</value>
+  </data>
+  <data name="LuxuryVilla" xml:space="preserve">
+    <value>فيلا فاخرة</value>
+  </data>
+  <data name="ModernApartment" xml:space="preserve">
+    <value>شقة عصرية</value>
+  </data>
+  <data name="PenthouseSuite" xml:space="preserve">
+    <value>بنتهاوس</value>
+  </data>
+  <data name="DeveloperName" xml:space="preserve">
+    <value>اسم المطور</value>
+  </data>
+  <data name="PremiumDeveloper" xml:space="preserve">
+    <value>مطور عقاري متميز مع أكثر من 20 عاماً من الخبرة</value>
+  </data>
+  <data name="LeadingDeveloper" xml:space="preserve">
+    <value>مطور رائد متخصص في المشاريع السكنية الفاخرة</value>
+  </data>
+  <data name="InnovativeDeveloper" xml:space="preserve">
+    <value>مطور مبتكر يخلق مجتمعات مستدامة</value>
+  </data>
+  <data name="SaudiArabia" xml:space="preserve">
+    <value>المملكة العربية السعودية</value>
+  </data>
+  <data name="Riyadh" xml:space="preserve">
+    <value>الرياض</value>
+  </data>
+  <data name="Jeddah" xml:space="preserve">
+    <value>جدة</value>
+  </data>
+  <data name="Dammam" xml:space="preserve">
+    <value>الدمام</value>
+  </data>
+</root>
+
