@@ -27,6 +27,7 @@
     <Folder Include="Mapping\" />
     <Folder Include="Middleware\" />
     <Folder Include="Utilities\" />
+    <Folder Include="Views\TESTTTT\" />
   </ItemGroup>
 
 </Project>

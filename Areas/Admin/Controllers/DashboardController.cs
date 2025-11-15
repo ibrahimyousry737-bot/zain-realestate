@@ -24,6 +24,8 @@ namespace Zain_Elhilaly.Areas.Admin.Controllers
             var viewModel = new AdminDashboardViewModel
             {
                 Summary = data.Summary,
+                PropertiesByType = data.PropertiesByType,
+                PropertiesByStatus = data.PropertiesByStatus,
                 RecentProperties = data.RecentProperties,
                 RecentContacts = data.RecentContacts
             };

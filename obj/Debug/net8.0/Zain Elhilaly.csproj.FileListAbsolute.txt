@@ -149,3 +149,4 @@ D:\Project\Zain Elhilaly\obj\Debug\net8.0\Zain_Elhilaly.Resources.SharedResource
 D:\Project\Zain Elhilaly\obj\Debug\net8.0\Zain_Elhilaly.Resources.SharedResource.ar.resources
 D:\Project\Zain Elhilaly\obj\Debug\net8.0\Zain Elhilaly.csproj.GenerateResource.cache
 D:\Project\Zain Elhilaly\obj\Debug\net8.0\ar\Zain Elhilaly.resources.dll
+D:\Project\Zain Elhilaly\obj\Debug\net8.0\Zain Elhilaly.sourcelink.json

@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Zain Elhilaly")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1a65e8e3bd2e35bac471190c20a357f644a8ab02")]
 [assembly: System.Reflection.AssemblyProductAttribute("Zain Elhilaly")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Zain Elhilaly")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -68,7 +68,7 @@
                         <select asp-for="DeveloperId" class="form-select">
                             @foreach (var d in developers)
                             {
-                                <option value="@d.Id" selected="@(Model.DeveloperId == d.Id)">@d.Name</option>
+                                <option value="@d.Id" @(Model.DeveloperId == d.Id ? "selected" : null)>@d.Name</option>
                             }
                         </select>
                     </div>
