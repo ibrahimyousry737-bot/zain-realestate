@@ -145,6 +145,51 @@ namespace Zain_Elhilaly.Services
             return true;
         }
 
+        public async Task<PropertyFilterOptionsDto> GetFilterOptionsAsync()
+        {
+            var locations = await _context.Properties
+                .Where(p => !string.IsNullOrEmpty(p.Location))
+                .Select(p => p.Location!)
+                .Distinct()
+                .OrderBy(l => l)
+                .ToListAsync();
+
+            var types = await _context.Properties
+                .Where(p => !string.IsNullOrEmpty(p.Type))
+                .Select(p => p.Type!)
+                .Distinct()
+                .OrderBy(t => t)
+                .ToListAsync();
+
+            var statuses = await _context.Properties
+                .Where(p => !string.IsNullOrEmpty(p.Status))
+                .Select(p => p.Status!)
+                .Distinct()
+                .OrderBy(s => s)
+                .ToListAsync();
+
+            var bedroomCounts = await _context.Properties
+                .Select(p => p.Bedrooms)
+                .Distinct()
+                .OrderBy(b => b)
+                .ToListAsync();
+
+            var bathroomCounts = await _context.Properties
+                .Select(p => p.Bathrooms)
+                .Distinct()
+                .OrderBy(b => b)
+                .ToListAsync();
+
+            return new PropertyFilterOptionsDto
+            {
+                Locations = locations,
+                Types = types,
+                Statuses = statuses,
+                BedroomCounts = bedroomCounts,
+                BathroomCounts = bathroomCounts
+            };
+        }
+
         public async Task<PagedResult<PropertyResponseDto>> SearchAndFilterPropertiesAsync(PropertyFilterDto filter)
         {
             var query = _context.Properties

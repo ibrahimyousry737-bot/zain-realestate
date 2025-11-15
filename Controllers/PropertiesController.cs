@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Zain_Elhilaly.DTOs;
 using Zain_Elhilaly.Services;
+using Zain_Elhilaly.ViewModels;
 
 namespace Zain_Elhilaly.Controllers
 {
@@ -13,10 +14,23 @@ namespace Zain_Elhilaly.Controllers
             _propertyService = propertyService;
         }
 
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index([FromQuery] PropertyFilterDto? filterDto)
         {
-            var properties = await _propertyService.GetAllPropertiesAsync();
-            return View(properties);
+            var filter = filterDto ?? new PropertyFilterDto();
+            var pagedResult = await _propertyService.SearchAndFilterPropertiesAsync(filter);
+            var options = await _propertyService.GetFilterOptionsAsync();
+
+            filter.PageNumber = pagedResult.PageNumber;
+            filter.PageSize = pagedResult.PageSize;
+
+            var viewModel = new PropertyListViewModel
+            {
+                Filter = filter,
+                Results = pagedResult,
+                Options = options
+            };
+
+            return View(viewModel);
         }
 
         public async Task<IActionResult> Details(int id)

@@ -1,0 +1,63 @@
+@model List<Zain_Elhilaly.DTOs.ContactResponseDto>
+@{
+    ViewData["Title"] = "Contacts";
+}
+<div class="container-fluid py-4">
+    <h1 class="h4 mb-3">Customer Inquiries</h1>
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead class="table-light">
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Subject</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach (var c in Model)
+                {
+                    <tr>
+                        <td>@c.Name</td>
+                        <td>@c.Email</td>
+                        <td>@c.Subject</td>
+                        <td>@c.SubmittedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
+                        <td>
+                            <span class="badge @(c.IsRead ? "bg-success-subtle text-success" : "bg-warning-subtle text-warning")">
+                                @(c.IsRead ? "Read" : "Unread")
+                            </span>
+                        </td>
+                        <td class="text-end">
+                            <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="collapse" data-bs-target="#msg_@c.Id">View</button>
+                            <form asp-area="Admin" asp-controller="Contacts" asp-action="@(c.IsRead ? "MarkUnread" : "MarkRead")" asp-route-id="@c.Id" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-sm btn-outline-primary">@(c.IsRead ? "Mark Unread" : "Mark Read")</button>
+                            </form>
+                            <form asp-area="Admin" asp-controller="Contacts" asp-action="Delete" asp-route-id="@c.Id" method="post" class="d-inline" onsubmit="return confirm('Delete this inquiry?');">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr class="collapse" id="msg_@c.Id">
+                        <td colspan="6" class="bg-light">
+                            <div class="p-3">
+                                <strong>Message:</strong>
+                                <div class="mt-2">@c.Message</div>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    @if (Model.Count == 0)
+    {
+        <div class="text-center text-muted py-4">No inquiries yet.</div>
+    }
+}
+

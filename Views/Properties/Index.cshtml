@@ -1,6 +1,10 @@
-@model List<Zain_Elhilaly.DTOs.PropertyResponseDto>
+@model PropertyListViewModel
+@using System
+@using System.Globalization
 @{
     ViewData["Title"] = "Properties";
+    var filter = Model.Filter;
+    var pageSizes = new[] { 6, 12, 24, 48 };
 }
 
 <section class="hero-section" style="height: 50vh; min-height: 400px;">
@@ -16,41 +20,155 @@
     <div class="container">
         <!-- Search and Filter Section -->
         <div class="row mb-4">
-            <div class="col-md-12">
+            <div class="col-12">
                 <div class="card shadow-sm">
                     <div class="card-body p-4">
-                        <form method="get" action="/api/Properties/search" id="searchForm">
-                            <div class="row g-3">
-                                <div class="col-md-3">
-                                    <input type="text" class="form-control" name="searchTerm" placeholder="Search properties..." />
+                        <form method="get" asp-action="Index" class="row gy-3 gx-3 align-items-end">
+                            <input type="hidden" name="PageNumber" value="1" />
+                            <div class="col-lg-3 col-md-6">
+                                <label class="form-label">Search</label>
+                                <input type="text"
+                                       class="form-control"
+                                       name="SearchTerm"
+                                       value="@filter.SearchTerm"
+                                       placeholder="Search properties..." />
+                            </div>
+                            <div class="col-lg-3 col-md-6">
+                                <label class="form-label">Location</label>
+                                <select class="form-select" name="Location">
+                                    <option value="">All Locations</option>
+                                    @foreach (var location in Model.Options.Locations)
+                                    {
+                                        <option value="@location" selected="@(location == filter.Location ? "selected" : null)">@location</option>
+                                    }
+                                </select>
                                 </div>
-                                <div class="col-md-2">
-                                    <select class="form-select" name="type">
+                            <div class="col-lg-3 col-md-6">
+                                <label class="form-label">Type</label>
+                                <select class="form-select" name="Type">
                                         <option value="">All Types</option>
-                                        <option value="Apartment">Apartment</option>
-                                        <option value="Villa">Villa</option>
-                                        <option value="Office">Office</option>
+                                    @foreach (var type in Model.Options.Types)
+                                    {
+                                        <option value="@type" selected="@(type == filter.Type ? "selected" : null)">@type</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-lg-3 col-md-6">
+                                <label class="form-label">Status</label>
+                                <select class="form-select" name="Status">
+                                    <option value="">All Statuses</option>
+                                    @foreach (var status in Model.Options.Statuses)
+                                    {
+                                        <option value="@status" selected="@(status == filter.Status ? "selected" : null)">@status</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-lg-3 col-md-6">
+                                <label class="form-label">Min Price</label>
+                                <input type="number"
+                                       class="form-control"
+                                       name="MinPrice"
+                                       value="@(filter.MinPrice?.ToString(CultureInfo.InvariantCulture))"
+                                       placeholder="e.g. 500000" />
+                            </div>
+                            <div class="col-lg-3 col-md-6">
+                                <label class="form-label">Max Price</label>
+                                <input type="number"
+                                       class="form-control"
+                                       name="MaxPrice"
+                                       value="@(filter.MaxPrice?.ToString(CultureInfo.InvariantCulture))"
+                                       placeholder="e.g. 1500000" />
+                            </div>
+                            <div class="col-lg-3 col-md-6">
+                                <label class="form-label">Bedrooms (min)</label>
+                                <select class="form-select" name="MinBedrooms">
+                                    <option value="">Any</option>
+                                    @foreach (var bedrooms in Model.Options.BedroomCounts)
+                                    {
+                                        <option value="@bedrooms" selected="@(filter.MinBedrooms == bedrooms ? "selected" : null)">@bedrooms+</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-lg-3 col-md-6">
+                                <label class="form-label">Bedrooms (max)</label>
+                                <select class="form-select" name="MaxBedrooms">
+                                    <option value="">Any</option>
+                                    @foreach (var bedrooms in Model.Options.BedroomCounts)
+                                    {
+                                        <option value="@bedrooms" selected="@(filter.MaxBedrooms == bedrooms ? "selected" : null)">@bedrooms</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-lg-3 col-md-6">
+                                <label class="form-label">Bathrooms (min)</label>
+                                <select class="form-select" name="MinBathrooms">
+                                    <option value="">Any</option>
+                                    @foreach (var bathrooms in Model.Options.BathroomCounts)
+                                    {
+                                        <option value="@bathrooms" selected="@(filter.MinBathrooms == bathrooms ? "selected" : null)">@bathrooms+</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-lg-3 col-md-6">
+                                <label class="form-label">Bathrooms (max)</label>
+                                <select class="form-select" name="MaxBathrooms">
+                                    <option value="">Any</option>
+                                    @foreach (var bathrooms in Model.Options.BathroomCounts)
+                                    {
+                                        <option value="@bathrooms" selected="@(filter.MaxBathrooms == bathrooms ? "selected" : null)">@bathrooms</option>
+                                    }
                                     </select>
                                 </div>
-                                <div class="col-md-2">
-                                    <select class="form-select" name="status">
-                                        <option value="">All Status</option>
-                                        <option value="Ready">Ready</option>
-                                        <option value="Under Construction">Under Construction</option>
-                                        <option value="OffPlan">Off Plan</option>
+                            <div class="col-lg-3 col-md-6">
+                                <label class="form-label">Min Area (m²)</label>
+                                <input type="number"
+                                       class="form-control"
+                                       name="MinArea"
+                                       step="0.01"
+                                       value="@(filter.MinArea?.ToString(CultureInfo.InvariantCulture))"
+                                       placeholder="e.g. 80" />
+                            </div>
+                            <div class="col-lg-3 col-md-6">
+                                <label class="form-label">Max Area (m²)</label>
+                                <input type="number"
+                                       class="form-control"
+                                       name="MaxArea"
+                                       step="0.01"
+                                       value="@(filter.MaxArea?.ToString(CultureInfo.InvariantCulture))"
+                                       placeholder="e.g. 250" />
+                            </div>
+                            <div class="col-lg-3 col-md-6">
+                                <label class="form-label">Sort By</label>
+                                <select class="form-select" name="SortBy">
+                                    <option value="">Newest</option>
+                                    <option value="price" selected="@(filter.SortBy?.Equals("price", StringComparison.OrdinalIgnoreCase) == true ? "selected" : null)">Price</option>
+                                    <option value="name" selected="@(filter.SortBy?.Equals("name", StringComparison.OrdinalIgnoreCase) == true ? "selected" : null)">Name</option>
+                                    <option value="date" selected="@(filter.SortBy?.Equals("date", StringComparison.OrdinalIgnoreCase) == true ? "selected" : null)">Date Added</option>
                                     </select>
                                 </div>
-                                <div class="col-md-2">
-                                    <input type="number" class="form-control" name="minPrice" placeholder="Min Price" />
+                            <div class="col-lg-3 col-md-6">
+                                <label class="form-label">Sort Order</label>
+                                <select class="form-select" name="SortOrder">
+                                    <option value="desc" selected="@(filter.SortOrder?.Equals("desc", StringComparison.OrdinalIgnoreCase) != false ? "selected" : null)">Descending</option>
+                                    <option value="asc" selected="@(filter.SortOrder?.Equals("asc", StringComparison.OrdinalIgnoreCase) == true ? "selected" : null)">Ascending</option>
+                                </select>
                                 </div>
-                                <div class="col-md-2">
-                                    <input type="number" class="form-control" name="maxPrice" placeholder="Max Price" />
+                            <div class="col-lg-3 col-md-6">
+                                <label class="form-label">Page Size</label>
+                                <select class="form-select" name="PageSize">
+                                    @foreach (var size in pageSizes)
+                                    {
+                                        <option value="@size" selected="@(filter.PageSize == size ? "selected" : null)">@size</option>
+                                    }
+                                </select>
                                 </div>
-                                <div class="col-md-1">
-                                    <button type="submit" class="btn btn-primary w-100">
-                                        <i class="bi bi-search"></i>
+                            <div class="col-lg-3 col-md-6 d-grid">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-search me-2"></i>Apply Filters
                                     </button>
                                 </div>
+                            <div class="col-lg-3 col-md-6 d-grid">
+                                <a asp-action="Index" class="btn btn-outline-secondary">Reset</a>
                             </div>
                         </form>
                     </div>
@@ -58,25 +176,40 @@
             </div>
         </div>
 
+        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+            <div>
+                <strong>@Model.Results.TotalCount</strong> properties found
+            </div>
+            <div class="text-muted">
+                Page @Model.Results.PageNumber of @Math.Max(Model.Results.TotalPages, 1)
+            </div>
+        </div>
+
         <!-- Properties Grid -->
         <div class="row g-4" id="propertiesGrid">
-            @if (Model != null && Model.Any())
+            @if (Model.Results.Items != null && Model.Results.Items.Any())
             {
-                @foreach (var property in Model)
+                foreach (var property in Model.Results.Items)
                 {
-                    <div class="col-md-4">
-                        <div class="property-card">
+                    <div class="col-md-6 col-xl-4">
+                        <div class="property-card h-100 d-flex flex-column">
                             <div class="property-card-img">
-                                <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800" alt="@property.Name" loading="lazy" />
+                                <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800"
+                                     alt="@property.Name"
+                                     loading="lazy" />
                                 <span class="property-badge">@property.Status</span>
                             </div>
-                            <div class="card-body p-4">
-                                <h5 class="card-title">@property.Name</h5>
-                                <p class="property-location">
+                            <div class="card-body p-4 d-flex flex-column flex-grow-1">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h5 class="card-title mb-0">@property.Name</h5>
+                                    <span class="badge bg-light text-dark">@property.Type</span>
+                                </div>
+                                <p class="property-location mb-2">
                                     <i class="bi bi-geo-alt"></i> @property.Location
                                 </p>
-                                <div class="property-price">$@property.Price.ToString("N0")</div>
-                                <div class="property-features">
+                                <p class="text-muted mb-3">@property.ProjectName</p>
+                                <div class="property-price text-primary fs-5 fw-semibold">$@property.Price.ToString("N0", CultureInfo.InvariantCulture)</div>
+                                <div class="property-features my-3">
                                     <div class="property-feature">
                                         <i class="bi bi-door-open"></i>
                                         <span>@property.Bedrooms Beds</span>
@@ -90,7 +223,11 @@
                                         <span>@property.Area m²</span>
                                     </div>
                                 </div>
-                                <a href="/Properties/Details/@property.Id" class="btn btn-primary w-100 mt-3">View Details</a>
+                                <div class="mt-auto">
+                                    <a asp-action="Details"
+                                       asp-route-id="@property.Id"
+                                       class="btn btn-primary w-100 mt-3">View Details</a>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -104,27 +241,87 @@
                 </div>
             }
         </div>
+
+        <!-- Pagination -->
+        @if (Model.Results.TotalPages > 1)
+        {
+            <nav aria-label="Properties pagination" class="mt-4">
+                <ul class="pagination justify-content-center flex-wrap">
+                    <li class="page-item @(Model.Results.HasPreviousPage ? "" : "disabled")">
+                        <a class="page-link"
+                           asp-action="Index"
+                           asp-route-SearchTerm="@filter.SearchTerm"
+                           asp-route-Location="@filter.Location"
+                           asp-route-Type="@filter.Type"
+                           asp-route-Status="@filter.Status"
+                           asp-route-MinPrice="@filter.MinPrice"
+                           asp-route-MaxPrice="@filter.MaxPrice"
+                           asp-route-MinBedrooms="@filter.MinBedrooms"
+                           asp-route-MaxBedrooms="@filter.MaxBedrooms"
+                           asp-route-MinBathrooms="@filter.MinBathrooms"
+                           asp-route-MaxBathrooms="@filter.MaxBathrooms"
+                           asp-route-MinArea="@filter.MinArea"
+                           asp-route-MaxArea="@filter.MaxArea"
+                           asp-route-SortBy="@filter.SortBy"
+                           asp-route-SortOrder="@filter.SortOrder"
+                           asp-route-PageSize="@filter.PageSize"
+                           asp-route-PageNumber="@(filter.PageNumber - 1)">
+                            Previous
+                        </a>
+                    </li>
+                    @for (var i = 1; i <= Model.Results.TotalPages; i++)
+                    {
+                        <li class="page-item @(i == Model.Results.PageNumber ? "active" : "")">
+                            <a class="page-link"
+                               asp-action="Index"
+                               asp-route-SearchTerm="@filter.SearchTerm"
+                               asp-route-Location="@filter.Location"
+                               asp-route-Type="@filter.Type"
+                               asp-route-Status="@filter.Status"
+                               asp-route-MinPrice="@filter.MinPrice"
+                               asp-route-MaxPrice="@filter.MaxPrice"
+                               asp-route-MinBedrooms="@filter.MinBedrooms"
+                               asp-route-MaxBedrooms="@filter.MaxBedrooms"
+                               asp-route-MinBathrooms="@filter.MinBathrooms"
+                               asp-route-MaxBathrooms="@filter.MaxBathrooms"
+                               asp-route-MinArea="@filter.MinArea"
+                               asp-route-MaxArea="@filter.MaxArea"
+                               asp-route-SortBy="@filter.SortBy"
+                               asp-route-SortOrder="@filter.SortOrder"
+                               asp-route-PageSize="@filter.PageSize"
+                               asp-route-PageNumber="@i">
+                                @i
+                            </a>
+                        </li>
+                    }
+                    <li class="page-item @(Model.Results.HasNextPage ? "" : "disabled")">
+                        <a class="page-link"
+                           asp-action="Index"
+                           asp-route-SearchTerm="@filter.SearchTerm"
+                           asp-route-Location="@filter.Location"
+                           asp-route-Type="@filter.Type"
+                           asp-route-Status="@filter.Status"
+                           asp-route-MinPrice="@filter.MinPrice"
+                           asp-route-MaxPrice="@filter.MaxPrice"
+                           asp-route-MinBedrooms="@filter.MinBedrooms"
+                           asp-route-MaxBedrooms="@filter.MaxBedrooms"
+                           asp-route-MinBathrooms="@filter.MinBathrooms"
+                           asp-route-MaxBathrooms="@filter.MaxBathrooms"
+                           asp-route-MinArea="@filter.MinArea"
+                           asp-route-MaxArea="@filter.MaxArea"
+                           asp-route-SortBy="@filter.SortBy"
+                           asp-route-SortOrder="@filter.SortOrder"
+                           asp-route-PageSize="@filter.PageSize"
+                           asp-route-PageNumber="@(filter.PageNumber + 1)">
+                            Next
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        }
     </div>
 </section>
 
-@section Scripts {
-    <script>
-        // Handle search form submission
-        document.getElementById('searchForm')?.addEventListener('submit', async function(e) {
-            e.preventDefault();
-            const formData = new FormData(this);
-            const params = new URLSearchParams(formData);
-            
-            try {
-                const response = await fetch(`/api/Properties/search?${params}`);
-                const data = await response.json();
-                // Update properties grid with results
-                console.log(data);
-            } catch (error) {
-                console.error('Error:', error);
-            }
-        });
-    </script>
-}
+
 
 

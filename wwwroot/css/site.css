@@ -3,24 +3,26 @@
    ============================================ */
 
 :root {
-    /* Refined Gold & Midnight Blue Palette */
+    /* White, Gold & Navy Blue Palette - Matching Logo */
     --primary-color: #d4af37;            /* Rich gold */
-    --secondary-color: #14213d;          /* Deep midnight blue */
+    --secondary-color: #1a2b4d;          /* Navy blue (كحلي) */
     --accent-color: #f4d35e;             /* Soft gold highlight */
-    --background-dark: #0d1529;          /* Dark backdrop */
-    --background-mid: #192643;           /* Muted blue gradient support */
-    --background-light: #f8f4e6;         /* Warm ivory */
-    --card-light: #ffffff;               /* Card base */
-    --text-color: #14213d;               /* Primary text */
+    --background-dark: #1a2b4d;          /* Navy blue backdrop */
+    --background-mid: #2a3d5f;           /* Lighter navy */
+    --background-light: #ffffff;          /* Pure white */
+    --card-light: #ffffff;               /* Card base - white */
+    --text-color: #1a2b4d;               /* Primary text - navy */
     --text-muted: #5a6784;               /* Muted text */
-    --text-light: #f8f9fc;               /* Text on dark backgrounds */
-    --dark-color: #0d1529;
-    --border-color: rgba(20, 33, 61, 0.12);
+    --text-light: #ffffff;               /* Text on dark backgrounds - white */
+    --dark-color: #1a2b4d;               /* Navy blue */
+    --border-color: rgba(26, 43, 77, 0.15);
     --white: #ffffff;
-    --shadow: 0 18px 35px -28px rgba(20, 33, 61, 0.45);
-    --shadow-lg: 0 28px 55px -30px rgba(20, 33, 61, 0.6);
+    --gold: #d4af37;
+    --navy: #1a2b4d;
+    --shadow: 0 18px 35px -28px rgba(26, 43, 77, 0.25);
+    --shadow-lg: 0 28px 55px -30px rgba(26, 43, 77, 0.35);
     --gold-gradient: linear-gradient(135deg, #d4af37 0%, #f4d35e 50%, #b98f1a 100%);
-    --midnight-gradient: linear-gradient(140deg, rgba(13, 21, 41, 0.98) 0%, rgba(20, 33, 61, 0.94) 70%, rgba(13, 21, 41, 0.88) 100%);
+    --navy-gradient: linear-gradient(140deg, #1a2b4d 0%, #2a3d5f 70%, #1a2b4d 100%);
 }
 
 html {
@@ -40,7 +42,7 @@ body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     color: var(--text-color);
     line-height: 1.6;
-    background: linear-gradient(180deg, #fdfaf1 0%, #faf5e6 35%, #f5efe0 70%, #fdfaf1 100%);
+    background: #ffffff;
     background-attachment: fixed;
 }
 
@@ -49,24 +51,24 @@ body {
    ============================================ */
 
 .navbar {
-    background: linear-gradient(115deg, rgba(13, 21, 41, 0.96) 0%, rgba(20, 33, 61, 0.95) 65%, rgba(212, 175, 55, 0.32) 100%) !important;
+    background: #ffffff !important;
     backdrop-filter: blur(18px);
-    box-shadow: 0 18px 35px -24px rgba(20, 33, 61, 0.55);
+    box-shadow: 0 2px 15px rgba(26, 43, 77, 0.1);
     transition: all 0.35s ease;
     padding: 1.1rem 0;
-    border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+    border-bottom: 2px solid var(--gold);
 }
 
 .navbar.scrolled {
     padding: 0.65rem 0;
-    background: linear-gradient(115deg, rgba(13, 21, 41, 0.98) 0%, rgba(20, 33, 61, 0.97) 70%, rgba(212, 175, 55, 0.38) 100%) !important;
-    box-shadow: 0 22px 38px -26px rgba(20, 33, 61, 0.6);
+    background: #ffffff !important;
+    box-shadow: 0 4px 20px rgba(26, 43, 77, 0.15);
 }
 
 .navbar-brand {
     font-weight: 700;
     font-size: 1.5rem;
-    color: var(--primary-color) !important;
+    color: var(--navy) !important;
     transition: transform 0.3s ease;
     display: flex;
     align-items: center;
@@ -80,7 +82,7 @@ body {
     object-fit: contain;
     max-width: 250px;
     transition: all 0.3s ease;
-    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+    filter: none;
 }
 
 .navbar-brand:hover img,
@@ -103,7 +105,7 @@ body {
 
 .nav-link {
     font-weight: 600;
-    color: rgba(255, 255, 255, 0.82) !important;
+    color: var(--navy) !important;
     margin: 0 0.5rem;
     transition: color 0.3s ease;
     position: relative;
@@ -127,18 +129,18 @@ body {
 }
 
 .nav-link:hover {
-    color: var(--primary-color) !important;
+    color: var(--gold) !important;
 }
 
 .nav-link.btn-link {
-    color: rgba(255, 255, 255, 0.82) !important;
+    color: var(--navy) !important;
     transition: all 0.3s ease;
     font-weight: 500;
     padding: 0.5rem 1rem !important;
 }
 
 .nav-link.btn-link:hover {
-    color: var(--primary-color) !important;
+    color: var(--gold) !important;
     transform: scale(1.05);
 }
 
@@ -151,7 +153,20 @@ body {
 }
 
 .nav-link.active {
-    color: var(--primary-color) !important;
+    color: var(--gold) !important;
+}
+
+.navbar-toggler {
+    border-color: var(--navy);
+    color: var(--navy);
+}
+
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(26, 43, 77, 1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+.navbar-toggler:focus {
+    box-shadow: 0 0 0 0.25rem rgba(26, 43, 77, 0.25);
 }
 
 /* ============================================
@@ -162,14 +177,14 @@ body {
     position: relative;
     height: 90vh;
     min-height: 600px;
-    background: linear-gradient(135deg, rgba(13, 21, 41, 0.98) 0%, rgba(20, 33, 61, 0.95) 60%, rgba(212, 175, 55, 0.25) 100%);
+    background: var(--navy-gradient);
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
     color: var(--text-light);
     isolation: isolate;
-    border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+    border-bottom: 3px solid var(--gold);
 }
 
 .hero-section::after {
@@ -356,9 +371,9 @@ body {
     border-radius: 22px;
     overflow: hidden;
     transition: all 0.4s ease;
-    box-shadow: 0 25px 45px -35px rgba(20, 33, 61, 0.25);
-    background: linear-gradient(160deg, rgba(255, 255, 255, 0.96) 0%, rgba(249, 244, 229, 0.95) 70%, rgba(255, 255, 255, 0.98) 100%);
-    border: 1px solid rgba(20, 33, 61, 0.08);
+    box-shadow: 0 8px 25px rgba(26, 43, 77, 0.15);
+    background: #ffffff;
+    border: 2px solid rgba(26, 43, 77, 0.1);
     backdrop-filter: blur(10px);
     height: 100%;
     transform: translateY(0);
@@ -377,8 +392,8 @@ body {
 
 .property-card:hover {
     transform: translateY(-12px);
-    box-shadow: 0 35px 55px -35px rgba(212, 175, 55, 0.75);
-    border-color: rgba(212, 175, 55, 0.4);
+    box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4);
+    border-color: var(--gold);
 }
 
 .property-card:hover::before {
@@ -444,8 +459,8 @@ body {
     gap: 1.5rem;
     margin: 1rem 0;
     padding: 1rem 0;
-    border-top: 1px solid rgba(212, 175, 55, 0.15);
-    border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+    border-top: 1px solid rgba(212, 175, 55, 0.2);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
 }
 
 .property-feature {
@@ -472,7 +487,7 @@ body {
 
 .section.bg-light,
 .section.bg-white {
-    background: linear-gradient(180deg, #f6f6f6 0%, #ffffff 60%, #f6f6f6 100%);
+    background: #ffffff;
     color: var(--text-color);
 }
 
@@ -493,10 +508,12 @@ body {
 }
 
 .stats-section {
-    background: radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.28) 0%, rgba(13, 21, 41, 0.98) 48%, rgba(9, 15, 29, 1) 100%);
+    background: var(--navy-gradient);
     color: var(--text-light);
     position: relative;
     overflow: hidden;
+    border-top: 3px solid var(--gold);
+    border-bottom: 3px solid var(--gold);
 }
 
 .stats-section::before {
@@ -571,9 +588,9 @@ body {
     text-align: center;
     padding: 2rem;
     border-radius: 22px;
-    background: linear-gradient(150deg, rgba(255, 255, 255, 0.98) 0%, rgba(249, 245, 231, 0.94) 75%, rgba(255, 255, 255, 1) 100%);
-    border: 1px solid rgba(20, 33, 61, 0.1);
-    box-shadow: 0 22px 44px -34px rgba(20, 33, 61, 0.28);
+    background: #ffffff;
+    border: 2px solid rgba(26, 43, 77, 0.1);
+    box-shadow: 0 8px 25px rgba(26, 43, 77, 0.15);
     transition: all 0.4s ease;
     height: 100%;
     position: relative;
@@ -593,8 +610,8 @@ body {
 
 .developer-card:hover {
     transform: translateY(-12px);
-    box-shadow: 0 32px 55px -38px rgba(20, 33, 61, 0.32);
-    border-color: rgba(212, 175, 55, 0.32);
+    box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4);
+    border-color: var(--gold);
 }
 
 .developer-card:hover::after {
@@ -628,19 +645,19 @@ body {
     border: none;
     border-radius: 22px;
     overflow: hidden;
-    box-shadow: 0 22px 45px -34px rgba(20, 33, 61, 0.28);
+    box-shadow: 0 8px 25px rgba(26, 43, 77, 0.15);
     transition: all 0.4s ease;
     height: 100%;
-    background: linear-gradient(150deg, rgba(255, 255, 255, 0.98) 0%, rgba(249, 245, 231, 0.94) 70%, rgba(255, 255, 255, 1) 100%);
-    border: 1px solid rgba(20, 33, 61, 0.12);
+    background: #ffffff;
+    border: 2px solid rgba(26, 43, 77, 0.1);
     position: relative;
     color: var(--text-color);
 }
 
 .blog-card:hover {
     transform: translateY(-10px);
-    box-shadow: 0 32px 60px -38px rgba(20, 33, 61, 0.32);
-    border-color: rgba(212, 175, 55, 0.32);
+    box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4);
+    border-color: var(--gold);
 }
 
 .blog-card-img {
@@ -670,20 +687,20 @@ body {
    ============================================ */
 
 .contact-form {
-    background: linear-gradient(155deg, rgba(255, 255, 255, 0.98) 0%, rgba(249, 245, 231, 0.94) 75%, rgba(255, 255, 255, 1) 100%);
+    background: #ffffff;
     padding: 3rem;
     border-radius: 22px;
-    box-shadow: 0 32px 58px -40px rgba(20, 33, 61, 0.28);
-    border: 1px solid rgba(20, 33, 61, 0.12);
+    box-shadow: 0 8px 30px rgba(26, 43, 77, 0.2);
+    border: 2px solid rgba(26, 43, 77, 0.15);
     color: var(--text-color);
 }
 
 .form-control {
-    border: 2px solid rgba(20, 33, 61, 0.16);
+    border: 2px solid rgba(26, 43, 77, 0.2);
     border-radius: 10px;
     padding: 0.75rem 1rem;
     transition: all 0.3s ease;
-    background: rgba(255, 255, 255, 0.85);
+    background: #ffffff;
     color: var(--text-color);
 }
 
@@ -697,9 +714,9 @@ body {
 }
 
 .form-control:focus {
-    border-color: rgba(212, 175, 55, 0.55);
-    box-shadow: 0 0 0 0.25rem rgba(212, 175, 55, 0.18);
-    background: rgba(255, 255, 255, 1);
+    border-color: var(--gold);
+    box-shadow: 0 0 0 0.25rem rgba(212, 175, 55, 0.25);
+    background: #ffffff;
 }
 
 /* ============================================
@@ -707,11 +724,12 @@ body {
    ============================================ */
 
 .footer {
-    background: linear-gradient(140deg, rgba(5, 5, 5, 0.98) 0%, rgba(10, 10, 10, 0.94) 60%, rgba(212, 175, 55, 0.2) 100%);
+    background: var(--navy-gradient);
     color: white;
     padding: 3rem 0 1.5rem;
     margin-top: 5rem;
     position: relative;
+    border-top: 3px solid var(--gold);
 }
 
 .footer::before {
@@ -822,9 +840,9 @@ body {
 }
 
 .card-header {
-    background: var(--dark-color);
-    color: var(--primary-color);
-    border-bottom: 2px solid var(--primary-color);
+    background: var(--navy);
+    color: var(--gold);
+    border-bottom: 2px solid var(--gold);
 }
 
 .dropdown-menu {

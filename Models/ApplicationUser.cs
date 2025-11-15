@@ -11,11 +11,11 @@
         {
             [Required]
             [StringLength(100)]
-            public string FullName { get; set; }
+            public string FullName { get; set; } = string.Empty;
 
             [Required]
             [StringLength(20)]
-            public string Phone { get; set; }
+            public string Phone { get; set; } = string.Empty;
 
             // Navigation properties
             public virtual ICollection<Review> Reviews { get; set; }

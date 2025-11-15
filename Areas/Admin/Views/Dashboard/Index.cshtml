@@ -1,0 +1,269 @@
+@model AdminDashboardViewModel
+@using System.Linq
+@using System.Globalization
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    var summary = Model.Summary;
+}
+
+<div class="container-fluid py-4 admin-dashboard">
+    <div class="d-flex flex-wrap align-items-center justify-content-between mb-4 gap-3">
+        <div>
+            <h1 class="h3 mb-1">Welcome back, @User.Identity?.Name</h1>
+            <p class="text-muted mb-0">Here’s a quick snapshot of the platform performance.</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a asp-area="Admin" asp-controller="Users" asp-action="Index" class="btn btn-outline-primary">
+                <i class="bi bi-people-fill me-2"></i>Manage Users
+            </a>
+            <form asp-action="Refresh" method="post" class="d-inline">
+                <button type="submit" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-clockwise me-2"></i>Refresh Metrics
+                </button>
+                @Html.AntiForgeryToken()
+            </form>
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-xl-3 col-md-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <span class="text-muted text-uppercase small">Total Properties</span>
+                        <span class="badge bg-primary-subtle text-primary">All time</span>
+                    </div>
+                    <h3 class="fw-semibold">@summary.TotalProperties</h3>
+                    <p class="text-muted mb-0">Ready: @summary.ReadyProperties • Under Construction: @summary.UnderConstructionProperties</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <span class="text-muted text-uppercase small">Average Price</span>
+                        <span class="badge bg-success-subtle text-success">Market</span>
+                    </div>
+                    <h3 class="fw-semibold">$@summary.AveragePropertyPrice.ToString("N0", CultureInfo.InvariantCulture)</h3>
+                    <p class="text-muted mb-0">New this month: @summary.NewPropertiesThisMonth</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <span class="text-muted text-uppercase small">Community</span>
+                        <span class="badge bg-info-subtle text-info">Users</span>
+                    </div>
+                    <h3 class="fw-semibold">@summary.TotalUsers</h3>
+                    <p class="text-muted mb-0">Developers: @summary.TotalDevelopers • Reviews: @summary.TotalReviews</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <span class="text-muted text-uppercase small">Engagement</span>
+                        <span class="badge bg-warning-subtle text-warning">Favorites</span>
+                    </div>
+                    <h3 class="fw-semibold">@summary.TotalFavorites</h3>
+                    <p class="text-muted mb-0">Data generated @summary.GeneratedAt.ToLocalTime().ToString("MMM dd, yyyy HH:mm")</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mt-1">
+        <div class="col-xl-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-transparent border-0 d-flex justify-content-between align-items-center">
+                    <h2 class="h6 mb-0">Properties by Type</h2>
+                    <span class="text-muted small">Distribution</span>
+                </div>
+                <div class="card-body">
+                    <canvas id="propertiesByTypeChart" height="320"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-transparent border-0 d-flex justify-content-between align-items-center">
+                    <h2 class="h6 mb-0">Properties by Status</h2>
+                    <span class="text-muted small">Pipeline</span>
+                </div>
+                <div class="card-body">
+                    <canvas id="propertiesByStatusChart" height="320"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mt-1">
+        <div class="col-xl-7">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-transparent border-0 d-flex justify-content-between align-items-center">
+                    <div>
+                        <h2 class="h6 mb-0">Recent Properties</h2>
+                        <small class="text-muted">Latest 10 listings across the platform</small>
+                    </div>
+                    <a asp-area="" asp-controller="Properties" asp-action="Index" class="btn btn-sm btn-outline-primary">
+                        View All
+                    </a>
+                </div>
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Name</th>
+                                <th>Developer</th>
+                                <th>Status</th>
+                                <th>Price</th>
+                                <th>Created</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.RecentProperties.Count == 0)
+                            {
+                                <tr>
+                                    <td colspan="6" class="text-center text-muted py-4">No properties yet.</td>
+                                </tr>
+                            }
+                            else
+                            {
+                                foreach (var property in Model.RecentProperties)
+                                {
+                                    <tr>
+                                        <td>
+                                            <div class="fw-semibold">@property.Name</div>
+                                            <small class="text-muted">@property.Location</small>
+                                        </td>
+                                        <td>@(string.IsNullOrWhiteSpace(property.DeveloperName) ? "N/A" : property.DeveloperName)</td>
+                                        <td>
+                                            <span class="badge bg-light text-dark">@property.Status</span>
+                                            <small class="d-block text-muted">@property.Type</small>
+                                        </td>
+                                        <td>$@property.Price.ToString("N0", CultureInfo.InvariantCulture)</td>
+                                        <td>@property.CreatedDate.ToLocalTime().ToString("MMM dd, yyyy")</td>
+                                        <td class="text-end">
+                                            <a asp-area="" asp-controller="Properties" asp-action="Details" asp-route-id="@property.Id" class="btn btn-sm btn-outline-secondary">
+                                                View
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-5">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-transparent border-0 d-flex justify-content-between align-items-center">
+                    <div>
+                        <h2 class="h6 mb-0">Latest Inquiries</h2>
+                        <small class="text-muted">Keep track of unread messages</small>
+                    </div>
+                    <a asp-area="" asp-controller="Contacts" asp-action="Index" class="btn btn-sm btn-outline-primary">
+                        Manage
+                    </a>
+                </div>
+                <div class="list-group list-group-flush">
+                    @if (Model.RecentContacts.Count == 0)
+                    {
+                        <div class="list-group-item py-4 text-center text-muted">No inquiries yet.</div>
+                    }
+                    else
+                    {
+                        foreach (var inquiry in Model.RecentContacts)
+                        {
+                            <div class="list-group-item py-3 px-4 d-flex justify-content-between align-items-start">
+                                <div>
+                                    <div class="fw-semibold">@inquiry.Subject</div>
+                                    <small class="text-muted d-block">@inquiry.Name • @inquiry.Email</small>
+                                    <small class="text-muted">@inquiry.SubmittedAt.ToLocalTime().ToString("MMM dd, yyyy HH:mm")</small>
+                                </div>
+                                <span class="badge @(!inquiry.IsUnread ? "bg-success-subtle text-success" : "bg-warning-subtle text-warning")">
+                                    @(!inquiry.IsUnread ? "Read" : "Unread")
+                                </span>
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" integrity="sha384-kwVV5Ii5FqW6qBP4Cuhc+6edZdz5DZXFeKWTaTnI4kGb682YIDCH4djn0PLXV4oE" crossorigin="anonymous"></script>
+    <script>
+        const propertiesByType = {
+            labels: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.PropertiesByType.Select(x => x.Label))),
+            values: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.PropertiesByType.Select(x => x.Value)))
+        };
+
+        const propertiesByStatus = {
+            labels: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.PropertiesByStatus.Select(x => x.Label))),
+            values: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.PropertiesByStatus.Select(x => x.Value)))
+        };
+
+        const typeContext = document.getElementById('propertiesByTypeChart');
+        const statusContext = document.getElementById('propertiesByStatusChart');
+
+        if (typeContext) {
+            new Chart(typeContext, {
+                type: 'doughnut',
+                data: {
+                    labels: propertiesByType.labels,
+                    datasets: [{
+                        label: 'Properties',
+                        data: propertiesByType.values,
+                        backgroundColor: ['#4C6EF5', '#38D9A9', '#FD7E14', '#845EF7', '#FF6B6B', '#63E6BE'],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        }
+
+        if (statusContext) {
+            new Chart(statusContext, {
+                type: 'bar',
+                data: {
+                    labels: propertiesByStatus.labels,
+                    datasets: [{
+                        label: 'Properties',
+                        data: propertiesByStatus.values,
+                        backgroundColor: '#4C6EF5'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                precision: 0
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+}
+
